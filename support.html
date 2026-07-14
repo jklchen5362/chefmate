@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefOS Companion - 支援服務 / Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #ff6b35 0%, #d1495b 50%, #7d2ae8 100%);
+            --bg-color: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f6fa;
+            --text-secondary: #a0a5b5;
+            --accent: #ff6b35;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-switch {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 768px) {
+            main {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 5px;
+            height: 28px;
+            background: var(--primary-grad);
+            border-radius: 3px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .faq-answer {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.1);
+        }
+
+        button.btn-submit {
+            background: var(--primary-grad);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+        }
+
+        button.btn-submit:hover {
+            opacity: 0.95;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-icon {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🍳</div>
+            <div class="logo-text">ChefOS Companion</div>
+        </div>
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+    </header>
+
+    <main>
+        <!-- Column 1: FAQ -->
+        <div>
+            <h2 class="section-title" id="titleFaq">常見問題 FAQ</h2>
+            <div class="card" id="faqContent">
+                <!-- Traditional Chinese FAQs -->
+                <div class="lang-zh">
+                    <div class="faq-item">
+                        <div class="faq-question">💡 如何升級到 ChefOS Companion Pro 專業版？</div>
+                        <div class="faq-answer">您可以在 App 中前往「設定 (Settings)」點擊「升級 (Upgrade)」，即可加購訂閱 ChefOS Companion Pro。升級後將解鎖無限食譜儲存、AI 食譜調整與相機 OCR 進階掃描。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">🔄 如何恢復已購買的訂閱項目？</div>
+                        <div class="faq-answer">如果您更換了裝置或重新安裝了 App，只需前往 App 中的「升級 (Paywall)」頁面，點擊右上角的「恢復購買 (Restore Purchases)」，系統便會自動將您原本的 Apple ID 訂閱狀態同步恢復。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">📸 相機掃描 (OCR) 辨識不清楚怎麼辦？</div>
+                        <div class="faq-answer">請確保拍攝時光線充足、鏡頭對焦清晰，且食譜文件儘量平整。如果紙本食譜字體過小或手寫模糊，您也可以點擊「手動輸入食譜」，將文字複製粘貼，系統同樣能自動以 AI 完成格式化整理。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">🎙️ 語音聲控烹飪助手該如何使用？</div>
+                        <div class="faq-answer">在烹飪模式 (Cook Mode) 下，點擊下方的「語音語音聲控」圖示開啟麥克風，您即可口頭說出「下一頁」、「上一頁」或「設定計時器 5 分鐘」，完全無須動手，避免弄髒您的手機或 iPad 螢幕。</div>
+                    </div>
+                </div>
+
+                <!-- English FAQs -->
+                <div class="lang-en hidden">
+                    <div class="faq-item">
+                        <div class="faq-question">💡 How do I upgrade to ChefOS Companion Pro?</div>
+                        <div class="faq-answer">Go to Settings inside the app, tap the Upgrade button, and complete the subscription checkout. Upgrading unlocks unlimited recipe storage, advanced AI customizations, and smart OCR recipe scanning.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">🔄 How do I restore my previous purchase?</div>
+                        <div class="faq-answer">If you switch devices or reinstall, go to the Upgrade screen and tap "Restore Purchases" in the top right. The app will sync automatically with your current Apple ID subscriptions.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">📸 What should I do if the OCR camera scanner fails to read?</div>
+                        <div class="faq-answer">Make sure there is enough lighting, the text is focused, and the document is flat. If the handwriting or fonts are too fuzzy, you can copy and paste the text into our "Manual Text Import" slot for clean AI formatting.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">🎙️ How do I use the hands-free voice commands?</div>
+                        <div class="faq-answer">In Cook Mode, turn on the microphone. You can say "Next", "Back", or "Set timer for 5 minutes" to navigate step-by-step without ever touching your device screen with sticky fingers.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2: Contact Form & Info -->
+        <div class="contact-info">
+            <h2 class="section-title" id="titleContact">聯絡支援 / Support Form</h2>
+            <div class="card">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name" id="lblName">您的姓名 Name</label>
+                        <input type="text" id="name" required placeholder="Chef Jeff">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" id="lblEmail">電子信箱 Email</label>
+                        <input type="email" id="email" required placeholder="jeff@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="issue-type" id="lblIssue">問題類別 Category</label>
+                        <select id="issue-type">
+                            <option value="subscription" id="optSub">訂閱與購買 / Billing & Subscriptions</option>
+                            <option value="technical" id="optTech">功能異常與技術問題 / Technical Support</option>
+                            <option value="feedback" id="optFeed">功能建議 / Feedback & Suggestions</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" id="lblMessage">詳細描述 Details</label>
+                        <textarea id="message" rows="5" required placeholder="Please describe your issue in detail..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnSubmit">送出申請 Submit Ticket</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="info-block">
+                    <div class="info-icon">✉️</div>
+                    <div>
+                        <h4 class="info-title" id="infoEmailTitle">電子郵件聯絡</h4>
+                        <p class="info-desc">support@jklmonthly.com</p>
+                    </div>
+                </div>
+                <div style="height: 15px;"></div>
+                <div class="info-block">
+                    <div class="info-icon">🕒</div>
+                    <div>
+                        <h4 class="info-title" id="infoTimeTitle">回覆時間</h4>
+                        <p class="info-desc" id="infoTimeDesc">我們將會在 24-48 小時內回覆您的來信。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 JKLMonthly. All rights reserved. | ChefOS Companion Support</p>
+    </footer>
+
+    <script>
+        let currentLang = 'zh-Hant';
+
+        function toggleLanguage() {
+            const zhElements = document.querySelectorAll('.lang-zh');
+            const enElements = document.querySelectorAll('.lang-en');
+            const langBtn = document.getElementById('langBtn');
+
+            if (currentLang === 'zh-Hant') {
+                currentLang = 'en';
+                langBtn.textContent = '繁體中文';
+                
+                // Toggle FAQs
+                zhElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+
+                // Update static texts
+                document.getElementById('titleFaq').textContent = 'Frequently Asked Questions (FAQ)';
+                document.getElementById('titleContact').textContent = 'Contact Customer Support';
+                document.getElementById('lblName').textContent = 'Your Name';
+                document.getElementById('lblEmail').textContent = 'Your Email';
+                document.getElementById('lblIssue').textContent = 'How Can We Help You?';
+                document.getElementById('lblMessage').textContent = 'Message / Inquiry Details';
+                document.getElementById('btnSubmit').textContent = 'Submit Inquiry';
+                document.getElementById('infoEmailTitle').textContent = 'Direct Email Support';
+                document.getElementById('infoTimeTitle').textContent = 'Response Frame';
+                document.getElementById('infoTimeDesc').textContent = 'We typically respond to all queries within 24-48 hours.';
+            } else {
+                currentLang = 'zh-Hant';
+                langBtn.textContent = 'English';
+
+                // Toggle FAQs
+                zhElements.forEach(el => el.classList.remove('hidden'));
+                enElements.forEach(el => el.classList.add('hidden'));
+
+                // Update static texts
+                document.getElementById('titleFaq').textContent = '常見問題 FAQ';
+                document.getElementById('titleContact').textContent = '聯絡支援 Support Form';
+                document.getElementById('lblName').textContent = '您的姓名 Name';
+                document.getElementById('lblEmail').textContent = '電子信箱 Email';
+                document.getElementById('lblIssue').textContent = '問題類別 Category';
+                document.getElementById('lblMessage').textContent = '詳細描述 Details';
+                document.getElementById('btnSubmit').textContent = '送出申請 Submit Ticket';
+                document.getElementById('infoEmailTitle').textContent = '電子郵件聯絡';
+                document.getElementById('infoTimeTitle').textContent = '回覆時間';
+                document.getElementById('infoTimeDesc').textContent = '我們將會在 24-48 小時內回覆您的來信。';
+            }
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const successMsg = currentLang === 'zh-Hant' ? '您的支援申請已成功送出！' : 'Your support ticket has been submitted successfully!';
+            alert(successMsg);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

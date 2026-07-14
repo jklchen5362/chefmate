@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefOS Companion - 智慧廚房伴侶 / Smart Kitchen Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #ff6b35 0%, #d1495b 50%, #7d2ae8 100%);
+            --bg-color: #08090a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a8b8;
+            --accent: #ff6b35;
+            --accent-glow: rgba(255, 107, 53, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Hero Background Glows */
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(50px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-2 {
+            position: absolute;
+            top: 40%;
+            right: 5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(125, 42, 232, 0.12) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-switch {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 60px auto 100px auto;
+            padding: 0 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            color: var(--accent);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 64px;
+            }
+        }
+
+        .hero-title span {
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 768px) {
+            .hero-desc {
+                font-size: 21px;
+            }
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        @media (min-width: 480px) {
+            .cta-container {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .btn-appstore {
+            display: flex;
+            align-items: center;
+            background: #000;
+            border: 1.5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 24px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: left;
+        }
+
+        .btn-appstore:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-appstore-icon {
+            font-size: 32px;
+            margin-right: 14px;
+        }
+
+        .btn-appstore-text-small {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .btn-appstore-text-large {
+            font-size: 18px;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Features Section */
+        .features-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 107, 53, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 20px rgba(255, 107, 53, 0.05);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-grad);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Support Links Callout */
+        .support-callout {
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 50px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255,107,53,0.05) 0%, rgba(0,0,0,0) 80%);
+            border-radius: 30px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(5px);
+        }
+
+        .support-callout h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .support-callout p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🍳</div>
+            <div class="logo-text">ChefOS Companion</div>
+        </div>
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge" id="heroBadge">全新發佈 v1.0.0 / Now Available</div>
+        <h1 class="hero-title" id="heroTitle">
+            廚房裡的最佳 <span>AI 智能伴侶</span>
+        </h1>
+        <p class="hero-desc" id="heroDesc">
+            ChefOS Companion 專為專業主廚與烹飪愛好者打造。整合 AI 食譜掃描、聲控助手、精準單位換算與庫存成本管家，讓您的烹飪流程無比流暢。
+        </p>
+        <div class="cta-container">
+            <a href="https://apps.apple.com/app/id6790398377" class="btn-appstore">
+                <span class="btn-appstore-icon"></span>
+                <div>
+                    <span class="btn-appstore-text-small">Download on the</span>
+                    <span class="btn-appstore-text-large">App Store</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2 id="featuresTitle">強大而直觀的廚房功能</h2>
+            <p id="featuresDesc">滿足您從食譜靈感、食材掃描到庫存控管的全部需求</p>
+        </div>
+
+        <div class="grid" id="featuresGrid">
+            <!-- Traditional Chinese Features -->
+            <div class="lang-zh" style="display: contents;">
+                <div class="feature-card">
+                    <span class="feature-icon">📸</span>
+                    <h3 class="feature-title">AI 相機食譜掃描</h3>
+                    <p class="feature-desc">透過 OCR 技術將紙本或螢幕截圖食譜一鍵拍照導入，AI 會自動為您整理出乾淨的食材清單與步驟，並支援多語系互譯。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎙️</span>
+                    <h3 class="feature-title">語音聲控烹飪助手</h3>
+                    <p class="feature-desc">切菜揉麵雙手正忙？沒問題！對語音助手說出「下一步」、「上一步」或設定計時器，完全不用弄髒手機螢幕。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚖️</span>
+                    <h3 class="feature-title">密度感應單位轉換</h3>
+                    <p class="feature-desc">首創密度感知換算！精確換算麵粉、油、蜂蜜等不同體積/重量單位（公制與美制），確保烘焙與調味萬無一失。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3 class="feature-title">專業成本與定價沙盒</h3>
+                    <p class="feature-desc">自動比對庫存食材價格，精準計算單盤成本（Cost Per Plate）與利潤空間。支援 What-If 定價試算，輕鬆管理餐廳成本。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📦</span>
+                    <h3 class="feature-title">智慧庫存與採購同步</h3>
+                    <p class="feature-desc">追蹤食材庫存量、過期日與補貨警示。自動將不夠的食譜食材一鍵加入「即時採購清單 (Buy Today)」，省時又省力。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🥗</span>
+                    <h3 class="feature-title">AI 營養教練諮詢</h3>
+                    <p class="feature-desc">記錄日常飲食與營養攝取，AI 助理能針對您的目標量身推薦減脂、增肌或抗炎食譜，並提供實用的代換建議。</p>
+                </div>
+            </div>
+
+            <!-- English Features -->
+            <div class="lang-en hidden" style="display: contents;">
+                <div class="feature-card">
+                    <span class="feature-icon">📸</span>
+                    <h3 class="feature-title">AI OCR Recipe Scanner</h3>
+                    <p class="feature-desc">Instantly convert printed documents or screenshots into digitized recipe structures. AI extracts ingredients and steps in seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎙️</span>
+                    <h3 class="feature-title">Hands-Free Voice Assistant</h3>
+                    <p class="feature-desc">Say "Next", "Back", or "Set timer" while cooking. Control the steps out loud without touching your device with messy fingers.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚖️</span>
+                    <h3 class="feature-title">Density-Aware Conversions</h3>
+                    <p class="feature-desc">Converts metric to imperial by looking up food densities (flour, honey, oil, water) for precise weight-to-volume math.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3 class="feature-title">Professional Cost Sandbox</h3>
+                    <p class="feature-desc">Matches local inventory values to evaluate cost-per-plate and target profit margins. Play with What-If simulations easily.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📦</span>
+                    <h3 class="feature-title">Pantry Inventory & Shopping</h3>
+                    <p class="feature-desc">Track items with expiry dates and alerts. One-click adds missing ingredients directly to your "Buy Today" shopping list.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🥗</span>
+                    <h3 class="feature-title">AI Nutrition & Diet Coach</h3>
+                    <p class="feature-desc">Log your nutrition intake and chat with our AI coach to customize meals matching your diet target or allergen substitutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Callout Section -->
+    <section class="support-callout">
+        <h3 id="supportTitle">需要協助或提供意見？</h3>
+        <p id="supportDesc">我們的支援團隊隨時為您解答關於訂閱、帳務及技術功能的問題。</p>
+        <a href="support.html" class="btn-secondary" id="supportBtn">前往支援中心 / Contact Support</a>
+    </section>
+
+    <footer>
+        <p>© 2026 JKLMonthly. All rights reserved. | <a href="support.html">Support</a> | <a href="#">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        let currentLang = 'zh-Hant';
+
+        function toggleLanguage() {
+            const zhElements = document.querySelectorAll('.lang-zh');
+            const enElements = document.querySelectorAll('.lang-en');
+            const langBtn = document.getElementById('langBtn');
+
+            if (currentLang === 'zh-Hant') {
+                currentLang = 'en';
+                langBtn.textContent = '繁體中文';
+
+                // Toggle features visibility
+                zhElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'contents');
+
+                // Update texts
+                document.getElementById('heroBadge').textContent = 'Now Available v1.0.0';
+                document.getElementById('heroTitle').innerHTML = 'Your Smart <span>AI Kitchen Companion</span>';
+                document.getElementById('heroDesc').textContent = 'Designed for both professional chefs and passionate home cooks. Integrating AI recipe scanning, hands-free voice control, precise density conversions, and live pantry pricing.';
+                
+                document.getElementById('featuresTitle').textContent = 'Powerful & Intuitive Kitchen Suite';
+                document.getElementById('featuresDesc').textContent = 'Covering everything from recipe inspiration to smart pantry management';
+
+                document.getElementById('supportTitle').textContent = 'Need Help or Have Feedback?';
+                document.getElementById('supportDesc').textContent = 'Our customer support team is always here to answer your subscription or feature questions.';
+                document.getElementById('supportBtn').textContent = 'Go to Support Center';
+            } else {
+                currentLang = 'zh-Hant';
+                langBtn.textContent = 'English';
+
+                // Toggle features visibility
+                zhElements.forEach(el => el.style.display = 'contents');
+                enElements.forEach(el => el.style.display = 'none');
+
+                // Update texts
+                document.getElementById('heroBadge').textContent = '全新發佈 v1.0.0 / Now Available';
+                document.getElementById('heroTitle').innerHTML = '廚房裡的最佳 <span>AI 智能伴侶</span>';
+                document.getElementById('heroDesc').textContent = 'ChefOS Companion 專為專業主廚與烹飪愛好者打造。整合 AI 食譜掃描、聲控助手、精準單位換算與庫存成本管家，讓您的烹飪流程無比流暢。';
+                
+                document.getElementById('featuresTitle').textContent = '強大而直觀的廚房功能';
+                document.getElementById('featuresDesc').textContent = '滿足您從食譜靈感、食材掃描到庫存控管的全部需求';
+
+                document.getElementById('supportTitle').textContent = '需要協助或提供意見？';
+                document.getElementById('supportDesc').textContent = '我們的支援團隊隨時為您解答關於訂閱、帳務及技術功能的問題。';
+                document.getElementById('supportBtn').textContent = '前往支援中心 / Contact Support';
+            }
+        }
+    </script>
+</body>
+</html>
