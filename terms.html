@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefOS Companion - 服務條款 / Terms of Use (EULA)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #ff6b35 0%, #d1495b 50%, #7d2ae8 100%);
+            --bg-color: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f6fa;
+            --text-secondary: #a0a5b5;
+            --accent: #ff6b35;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-switch {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 5px;
+            height: 28px;
+            background: var(--primary-grad);
+            border-radius: 3px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .terms-section {
+            margin-bottom: 30px;
+        }
+
+        .terms-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-subtitle {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .terms-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .eula-link-card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .eula-link-card a {
+            color: white;
+            background: var(--primary-grad);
+            padding: 10px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .eula-link-card a:hover {
+            opacity: 0.95;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🍳</div>
+            <div class="logo-text">ChefOS Companion</div>
+        </div>
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+    </header>
+
+    <main>
+        <h2 class="section-title" id="titleHeader">服務條款 (EULA) / Terms of Use</h2>
+        <div class="card">
+            <!-- Traditional Chinese Version -->
+            <div class="lang-zh">
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">⚖️ 1. 條款接受</h3>
+                    <p class="terms-text">歡迎下載並使用由 JKLMonthly 提供的 ChefOS Companion 行動應用程式。當您安裝、啟動或使用本 App 時，即代表您同意受本服務條款（即「標準終端用戶授權合約」 EULA）的約束。如果您不同意，請勿使用本 App。</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">💎 2. 訂閱服務項目</h3>
+                    <p class="terms-text">本 App 提供 auto-renewable 自動續期訂閱服務項目（例如 ChefOS Companion Pro 月訂閱方案）：</p>
+                    <p class="terms-text">訂閱將在您確認購買時從您的 iTunes 帳戶扣款。除非您在目前計費週期結束前至少 24 小時關閉自動續訂，否則訂閱會自動以相同價格續訂。您可以在購買後隨時前往 Apple ID 帳戶設定管理或關閉自動續訂。</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">🔒 3. 許可與智慧財產權</h3>
+                    <p class="terms-text">我們授予您一項非獨佔、不可轉讓、可撤銷的有限許可，允許您在符合 Apple App Store 使用條款的前提下，在您的 iOS/iPadOS 裝置上下載並使用本 App。所有與本 App 相關的設計、代碼、技術與版權均屬於 JKLMonthly 所有。</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">📄 4. 標準 Apple EULA 條款</h3>
+                    <p class="terms-text">本 App 適用 Apple 官方之「標準終端用戶授權合約 (Standard EULA)」。您可以點擊下方連結閱讀 Apple 的完整法律條款細節：</p>
+                    <div class="eula-link-card">
+                        <p style="color: var(--text-primary); font-weight: 600;">閱讀 Apple 官方標準服務條款：</p>
+                        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">前往 Apple Standard EULA</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Version -->
+            <div class="lang-en hidden">
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">⚖️ 1. Acceptance of Terms</h3>
+                    <p class="terms-text">By downloading, installing, or using ChefOS Companion, you agree to be bound by these Terms of Use, which constitute a Standard End User License Agreement (EULA) provided by JKLMonthly. If you do not agree, please do not use the application.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">💎 2. Subscription Services</h3>
+                    <p class="terms-text">We offer auto-renewable subscription plans (e.g., ChefOS Companion Pro Monthly):</p>
+                    <p class="terms-text">Payment will be charged to your iTunes Account at confirmation of purchase. Subscriptions automatically renew unless auto-renew is turned off at least 24 hours before the end of the current period. You can manage or turn off auto-renew in your Apple ID Account Settings at any time after purchase.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">🔒 3. License & Intellectual Property</h3>
+                    <p class="terms-text">We grant you a non-exclusive, non-transferable, revocable license to use ChefOS Companion on compatible Apple devices for personal use, in accordance with the App Store Terms of Service. All rights, titles, and intellectual property remain with JKLMonthly.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3 class="terms-subtitle">📄 4. Standard Apple EULA</h3>
+                    <p class="terms-text">This application is subject to Apple's official Standard Licensed Application End User License Agreement (EULA). You can read the full text of Apple's terms via the link below:</p>
+                    <div class="eula-link-card">
+                        <p style="color: var(--text-primary); font-weight: 600;">Read Official Apple Terms of Use:</p>
+                        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">View Apple Standard EULA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 JKLMonthly. All rights reserved. | <a href="index.html">Home</a> | <a href="privacy.html">Privacy</a> | <a href="support.html">Support</a></p>
+    </footer>
+
+    <script>
+        let currentLang = 'zh-Hant';
+
+        function toggleLanguage() {
+            const zhElements = document.querySelectorAll('.lang-zh');
+            const enElements = document.querySelectorAll('.lang-en');
+            const langBtn = document.getElementById('langBtn');
+
+            if (currentLang === 'zh-Hant') {
+                currentLang = 'en';
+                langBtn.textContent = '繁體中文';
+
+                zhElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+
+                document.getElementById('titleHeader').textContent = 'Terms of Use (EULA)';
+            } else {
+                currentLang = 'zh-Hant';
+                langBtn.textContent = 'English';
+
+                zhElements.forEach(el => el.classList.remove('hidden'));
+                enElements.forEach(el => el.classList.add('hidden'));
+
+                document.getElementById('titleHeader').textContent = '服務條款 (EULA) / Terms of Use';
+            }
+        }
+    </script>
+</body>
+</html>
