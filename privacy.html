@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefOS Companion - 隱私權政策 / Privacy Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #ff6b35 0%, #d1495b 50%, #7d2ae8 100%);
+            --bg-color: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f6fa;
+            --text-secondary: #a0a5b5;
+            --accent: #ff6b35;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-switch {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 5px;
+            height: 28px;
+            background: var(--primary-grad);
+            border-radius: 3px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-subtitle {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .policy-bullet-list {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .policy-bullet-list li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🍳</div>
+            <div class="logo-text">ChefOS Companion</div>
+        </div>
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+    </header>
+
+    <main>
+        <h2 class="section-title" id="titleHeader">隱私權政策 Privacy Policy</h2>
+        <div class="card" id="policyContent">
+            <!-- Traditional Chinese Version -->
+            <div class="lang-zh">
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🛡️ 1. 我們收集的資訊</h3>
+                    <p class="policy-text">ChefOS Companion 是一款注重隱私保護的個人廚房管理工具。在預設情況下，您的個人資料與食譜數據不會上傳至任何雲端伺服器：</p>
+                    <ul class="policy-bullet-list">
+                        <li><strong>食譜與庫存數據：</strong> 您輸入或掃描的食譜、食材清單、計時器設定與庫存資料，皆完全儲存在您本地裝置的資料庫（SwiftData）中。</li>
+                        <li><strong>相機與圖片：</strong> 當您使用相機 OCR 食譜掃描功能時，App 僅會在您裝置上進行即時圖像讀取與文字提取，我們絕不會將您的照片或影像上傳儲存。</li>
+                        <li><strong>API 金鑰：</strong> 您手動輸入的 OpenAI 或 Google Gemini API 金鑰，將直接儲存在您裝置的安全鑰匙圈（Keychain）中。</li>
+                    </ul>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🔒 2. 資料安全與儲存</h3>
+                    <p class="policy-text">我們不維護任何中央資料庫。您的所有敏感資訊（包含 API 金鑰與訂閱狀態）均以 iOS 標準的高強度加密技術保存在您本機的安全沙盒中。即使您刪除 App，所有儲存在本地的食譜與設定也將隨之徹底清除，以確保資料不洩漏。</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🌐 3. 第三方服務與 API 串接</h3>
+                    <p class="policy-text">如果您選擇啟用 OpenAI 或 Google Gemini 的雲端 AI 服務，App 將會直接將您的食譜文字請求發送至第三方 API 端點。此流程所產生的資料傳輸需遵循第三方服務商的隱私條款。我們建議您使用受信任的個人金鑰。</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">💡 4. 使用者權利</h3>
+                    <p class="policy-text">您擁有對您數據的絕對控制權。您可以隨時在 App 中修改、導出或刪除任何食譜與庫存。如果您希望重置所有設定，只需直接解除安裝（Uninstall）本 App 即可清除所有關聯資料。</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">✉️ 5. 聯絡我們</h3>
+                    <p class="policy-text">如果您對本隱私權政策有任何疑問，歡迎聯絡我們的支援團隊：</p>
+                    <p class="policy-text">電子信箱：<strong>support@jklmonthly.com</strong></p>
+                </div>
+            </div>
+
+            <!-- English Version -->
+            <div class="lang-en hidden">
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🛡️ 1. Information We Collect</h3>
+                    <p class="policy-text">ChefOS Companion is a privacy-first personal kitchen management tool. By default, your personal data and recipes are never uploaded to any remote servers:</p>
+                    <ul class="policy-bullet-list">
+                        <li><strong>Recipe & Inventory Data:</strong> All recipes, ingredients, shopping lists, and pantry inventory values are stored 100% locally on your device via SwiftData.</li>
+                        <li><strong>Camera & Images:</strong> The camera is used solely on-device for OCR scanning and text recognition. Your images and photos are never uploaded or stored by us.</li>
+                        <li><strong>API Keys:</strong> Custom OpenAI or Gemini API keys entered by you are saved securely to your device's Keychain.</li>
+                    </ul>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🔒 2. Data Security & Storage</h3>
+                    <p class="policy-text">We do not maintain any central database or cloud storage for your account. All sensitive data is secured in your local app sandbox using iOS's native high-grade encryption. Deleting the App will completely purge all locally saved information.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">🌐 3. Third-Party Services</h3>
+                    <p class="policy-text">If you enable OpenAI or Gemini, the App communicates directly with their official API endpoints using your personal key. This transmission is governed by the respective privacy policies of OpenAI and Google.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">💡 4. User Rights</h3>
+                    <p class="policy-text">You have absolute control over your recipes and inventory data. You can add, edit, or delete any record at any time. To purge all settings and keychain items, simply uninstall the App from your device.</p>
+                </div>
+
+                <div class="policy-section">
+                    <h3 class="policy-subtitle">✉️ 5. Contact Us</h3>
+                    <p class="policy-text">If you have any questions regarding this Privacy Policy, please feel free to reach out to us:</p>
+                    <p class="policy-text">Email: <strong>support@jklmonthly.com</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 JKLMonthly. All rights reserved. | <a href="index.html">Home</a> | <a href="support.html">Support</a></p>
+    </footer>
+
+    <script>
+        let currentLang = 'zh-Hant';
+
+        function toggleLanguage() {
+            const zhElements = document.querySelectorAll('.lang-zh');
+            const enElements = document.querySelectorAll('.lang-en');
+            const langBtn = document.getElementById('langBtn');
+
+            if (currentLang === 'zh-Hant') {
+                currentLang = 'en';
+                langBtn.textContent = '繁體中文';
+
+                zhElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+
+                document.getElementById('titleHeader').textContent = 'Privacy Policy';
+            } else {
+                currentLang = 'zh-Hant';
+                langBtn.textContent = 'English';
+
+                zhElements.forEach(el => el.classList.remove('hidden'));
+                enElements.forEach(el => el.classList.add('hidden'));
+
+                document.getElementById('titleHeader').textContent = '隱私權政策 Privacy Policy';
+            }
+        }
+    </script>
+</body>
+</html>
